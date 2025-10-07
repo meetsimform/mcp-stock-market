@@ -305,8 +305,6 @@ For production use, consider:
 
 - **Alpha Vantage API:** [Documentation](https://www.alphavantage.co/documentation/)
 - **MCP Protocol:** [Specification](https://modelcontextprotocol.io/)
-- **VS Code MCP:** [Extension Documentation](https://marketplace.visualstudio.com/items?itemName=modelcontextprotocol.mcp)
-
 ---
 
 ## 🎯 **Quick Start Checklist**
