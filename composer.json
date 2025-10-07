@@ -1,0 +1,25 @@
+{
+  "name": "mcp/stock-market",
+  "version": "1.0.0",
+  "description": "MCP server for real-time stock market data using Alpha Vantage API",
+  "main": "server.php",
+  "type": "project",
+  "scripts": {
+    "start": "php server.php",
+    "test": "php test.php"
+  },
+  "keywords": [
+    "mcp",
+    "stock",
+    "finance",
+    "alpha-vantage",
+    "php"
+  ],
+  "author": "MCP Developer",
+  "license": "MIT",
+  "require": {
+    "php": ">=7.4",
+    "ext-json": "*",
+    "ext-curl": "*"
+  }
+}

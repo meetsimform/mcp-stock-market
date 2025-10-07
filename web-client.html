@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market MCP Client</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .tool-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .tool-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        input[type="text"] {
+            width: 200px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            margin-right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        button {
+            padding: 8px 16px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #218838;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            border-left: 4px solid #28a745;
+        }
+        .error {
+            border-left-color: #dc3545;
+            color: #ffcccb;
+        }
+        .loading {
+            color: #ffd700;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Stock Market MCP Client</h1>
+        <p style="text-align: center; margin-bottom: 30px;">
+            Real-time stock data powered by your PHP MCP Server
+        </p>
+
+        <!-- Stock Quote Tool -->
+        <div class="tool-section">
+            <div class="tool-title">🔍 Get Stock Quote</div>
+            <input type="text" id="quoteSymbol" placeholder="Enter symbol (e.g., AAPL)" value="AAPL">
+            <button onclick="getStockQuote()">Get Quote</button>
+            <div id="quoteResult" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- Search Stocks Tool -->
+        <div class="tool-section">
+            <div class="tool-title">🔎 Search Stocks</div>
+            <input type="text" id="searchQuery" placeholder="Enter company name" value="Apple">
+            <button onclick="searchStocks()">Search</button>
+            <div id="searchResult" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- Company Overview Tool -->
+        <div class="tool-section">
+            <div class="tool-title">🏢 Company Overview</div>
+            <input type="text" id="overviewSymbol" placeholder="Enter symbol (e.g., TSLA)" value="TSLA">
+            <button onclick="getCompanyOverview()">Get Overview</button>
+            <div id="overviewResult" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- Market Status Tool -->
+        <div class="tool-section">
+            <div class="tool-title">🌍 Market Status</div>
+            <button onclick="getMarketStatus()">Get Market Status</button>
+            <div id="statusResult" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="tool-section">
+            <div class="tool-title">ℹ️ How to Use</div>
+            <p><strong>Note:</strong> This is a demo interface. To use with your actual MCP server:</p>
+            <ol>
+                <li>Start your PHP MCP server: <code>php server.php</code></li>
+                <li>Use VS Code with GitHub Copilot Chat</li>
+                <li>Ask: "Get me Apple stock price" - The AI will use your MCP tools!</li>
+                <li>Or use Claude Desktop with MCP integration</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // Note: This is a demo interface showing the structure
+        // In reality, you'd need a backend proxy to communicate with the MCP server
+        
+        function showLoading(resultId) {
+            const resultDiv = document.getElementById(resultId);
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result loading';
+            resultDiv.textContent = 'Loading...';
+        }
+
+        function showResult(resultId, data, isError = false) {
+            const resultDiv = document.getElementById(resultId);
+            resultDiv.style.display = 'block';
+            resultDiv.className = isError ? 'result error' : 'result';
+            resultDiv.textContent = typeof data === 'object' ? JSON.stringify(data, null, 2) : data;
+        }
+
+        function getStockQuote() {
+            const symbol = document.getElementById('quoteSymbol').value;
+            showLoading('quoteResult');
+            
+            // Demo data (in real implementation, this would call your MCP server)
+            setTimeout(() => {
+                const demoData = {
+                    symbol: symbol.toUpperCase(),
+                    price: "$256.69",
+                    change: "-$1.33",
+                    changePercent: "-0.52%",
+                    lastUpdated: "2025-10-07"
+                };
+                showResult('quoteResult', demoData);
+            }, 1000);
+        }
+
+        function searchStocks() {
+            const query = document.getElementById('searchQuery').value;
+            showLoading('searchResult');
+            
+            setTimeout(() => {
+                const demoData = [
+                    {
+                        symbol: "AAPL",
+                        name: "Apple Inc.",
+                        type: "Equity",
+                        region: "United States",
+                        currency: "USD"
+                    }
+                ];
+                showResult('searchResult', demoData);
+            }, 1000);
+        }
+
+        function getCompanyOverview() {
+            const symbol = document.getElementById('overviewSymbol').value;
+            showLoading('overviewResult');
+            
+            setTimeout(() => {
+                const demoData = {
+                    symbol: symbol.toUpperCase(),
+                    name: "Tesla, Inc.",
+                    sector: "Consumer Discretionary",
+                    industry: "Motor Vehicles",
+                    marketCap: "1.2T",
+                    peRatio: "66.15"
+                };
+                showResult('overviewResult', demoData);
+            }, 1000);
+        }
+
+        function getMarketStatus() {
+            showLoading('statusResult');
+            
+            setTimeout(() => {
+                const demoData = {
+                    markets: [
+                        {
+                            market_type: "Equity",
+                            region: "United States",
+                            current_status: "open",
+                            local_open: "09:30",
+                            local_close: "16:00"
+                        }
+                    ]
+                };
+                showResult('statusResult', demoData);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

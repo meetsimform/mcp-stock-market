@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mcp-stock-market": {
+      "command": "php",
+      "args": ["./server.php"],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}

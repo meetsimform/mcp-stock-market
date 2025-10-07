@@ -1,0 +1,28 @@
+# PHP
+vendor/
+composer.lock
+*.log
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment files (keep .env.example)
+.env
+.env.local
+.env.production
+.env.development
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# API Keys (security)
+# Note: API key is already in code - consider moving to environment variable

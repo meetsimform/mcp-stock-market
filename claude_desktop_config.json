@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "php-stock-server": {
+      "command": "php",
+      "args": ["/home/meet.h@simform.dom/MCP-POC/php-mcp-server/server.php"]
+    }
+  }
+}
